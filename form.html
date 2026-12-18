@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-au">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -16,7 +16,7 @@
       <div id="skiplink">
         <a href="#content">Skip to Main Content</a>
       </div>
-      <i class="fe fe-truck mr-2"></i> <span class="heading-xxxs">Free shipping worldwide</span>
+      <i class="fe fe-truck mr-2" aria-hidden="true"></i> <span class="heading-xxxs">Free shipping worldwide</span>
     </div>
   </div>
 </div>
@@ -27,11 +27,11 @@
     <!-- Brand -->
     <h1 class="sr-hidden">ACME Fashion House</h1>
     <a class="navbar-brand" href="#">
-      <img src="./assets/img/site/logo.png" width="209" height="81">
+      <img src="./assets/img/site/logo.png" width="209" height="81" alt="ACME Fashion House">
     </a>
 
     <!-- Collapse -->
-    <div class="collapse navbar-collapse" id="navbarCollapse">
+    <nav class="collapse navbar-collapse" id="navbarCollapse" aria-label="Main navigation">
       <!-- Nav -->
       <ul class="navbar-nav mx-auto">
         <li class="nav-item dropdown">
@@ -62,29 +62,29 @@
       <!-- Nav -->
       <ul class="navbar-nav flex-row">
         <li class="nav-item">
-          <a class="nav-link" href="#">
-            <i class="fe fe-search"></i>
+          <a class="nav-link" href="#" aria-label="Search store">
+            <i class="fe fe-search" aria-hidden="true"></i>
           </a>
         </li>
         <li class="nav-item ml-lg-n4">
-          <a class="nav-link" href="#">
-            <i class="fe fe-user"></i>
+          <a class="nav-link" href="#" aria-label="User account">
+            <i class="fe fe-user" aria-hidden="true"></i>
           </a>
         </li>
         <li class="nav-item ml-lg-n4">
-          <a class="nav-link" href="#">
-            <i class="fe fe-heart"></i>
+          <a class="nav-link" href="#" aria-label="Wishlist">
+            <i class="fe fe-heart" aria-hidden="true"></i>
           </a>
         </li>
         <li class="nav-item ml-lg-n4">
-          <a class="nav-link" href="#">
+          <a class="nav-link" href="#" aria-label="Shopping cart, 2 items">
 								<span data-cart-items="2">
-									<i class="fe fe-shopping-cart"></i>
+									<i class="fe fe-shopping-cart" aria-hidden="true"></i>
 								</span>
           </a>
         </li>
       </ul>
-    </div>
+    </nav>
   </div>
 </header>
 
@@ -119,12 +119,13 @@
             Become an ACME privilege member and get access to exclusive early season fashion
           </p>
 
-          <div class="border">
+          <form class="border">
+            <p class="text-muted">Fields marked with <span class="required-mark" aria-hidden="true">*</span> are required.</p>
 
-            <label>Title</label>
+            <label for="title">Title <span class="required-mark" aria-hidden="true">*</span></label>
             <div class="form-group">
-              <select class="custom-select" id="title">
-                <option value="? string: ?"></option>
+              <select class="custom-select" id="title" name="title" required aria-required="true">
+                <option value="">Select title</option>
                 <option value="Mr">Mr</option>
                 <option value="Mrs">Mrs</option>
                 <option value="Miss">Miss</option>
@@ -138,19 +139,19 @@
               </select>
             </div>
 
-            <label>First Name</label>
+            <label for="first">First Name <span class="required-mark" aria-hidden="true">*</span></label>
             <div class="form-group">
-              <input type="text" id="first" class="form-control" autocomplete="off">
+              <input type="text" id="first" name="first" class="form-control" autocomplete="given-name" required aria-required="true">
             </div>
 
-            <label>Last Name</label>
+            <label for="last">Last Name <span class="required-mark" aria-hidden="true">*</span></label>
             <div class="form-group">
-              <input type="text" id="last" class="form-control" autocomplete="off" maxlength="40">
+              <input type="text" id="last" name="last" class="form-control" autocomplete="family-name" maxlength="40" required aria-required="true">
             </div>
 
-            <label>Email Address</label>
+            <label for="email">Email Address <span class="required-mark" aria-hidden="true">*</span></label>
             <div class="form-group">
-              <input type="text" id="email" class="form-control" autocomplete="off">
+              <input type="email" id="email" name="email" class="form-control" autocomplete="email" required aria-required="true">
             </div>
 
             <div class="custom-control custom-checkbox form-group">
@@ -158,9 +159,8 @@
               <label class="custom-control-label signup" for="signup">Signup to our newsletter</label>
             </div>
 
-            <p>Please indicate your shipping option preferences by selecting the relevant option</p>
-
-            <div class=" form-group">
+            <fieldset class="shipping-fieldset form-group">
+              <legend>Please indicate your shipping option preferences by selecting the relevant option</legend>
               <div class="custom-control custom-radio">
                 <input type="radio" id="customRadio1" name="customRadio" class="custom-control-input">
                 <label class="custom-control-label" for="customRadio1">Standard 10 to 14 days</label>
@@ -169,19 +169,18 @@
                 <input type="radio" id="customRadio2" name="customRadio" class="custom-control-input">
                 <label class="custom-control-label" for="customRadio2">Priority 7 to 10 days</label>
               </div>
-
               <div class="custom-control custom-radio">
                 <input type="radio" id="customRadio3" name="customRadio" class="custom-control-input">
                 <label class="custom-control-label" for="customRadio3">3 workings days</label>
               </div>
-            </div>
+            </fieldset>
 
             <p>By creating an account, you acknowledge that you're aware that your personal data will be used in line with our <a href="#">Privacy Policy</a>. View our <a href="#">Customer Data Promise</a> for more information.</p>
 
             <p>You are also agreeing to cookies being used in line with our <a href="#">Cookie Policy</a> Details on how to disable cookies are set out in the same policy.</p>
 
             <button type="submit" class="btn btn-primary">Create Account</button>
-          </div>
+          </form>
         </div>
       </div>
     </div>
@@ -201,7 +200,8 @@
           <form class="mb-11">
             <div class="form-row align-items-start">
               <div class="col">
-                <input type="email" class="form-control form-control-gray-700 form-control-lg" placeholder="Enter Email *">
+                <label for="footer-email" class="sr-hidden">Email address</label>
+                <input type="email" id="footer-email" class="form-control form-control-gray-700 form-control-lg" placeholder="Enter Email *">
               </div>
               <div class="col-auto">
                 <button type="submit" class="btn btn-gray-500 btn-lg">Subscribe</button>
@@ -213,7 +213,7 @@
       <div class="row">
         <div class="col-12 col-md-3">
           <!-- Heading -->
-          <img src="./assets/img/site/logobw.png" width="205" height="81">
+          <img src="./assets/img/site/logobw.png" width="205" height="81" alt="ACME Fashion House">
         </div>
         <div class="col-6 col-sm">
 
@@ -276,17 +276,18 @@
           <div class="col-auto">
 
             <!-- Payment methods -->
-            <img class="footer-payment" src="./assets/img/payment/mastercard.svg" >
-            <img class="footer-payment" src="./assets/img/payment/visa.svg" >
-            <img class="footer-payment" src="./assets/img/payment/amex.svg" >
-            <img class="footer-payment" src="./assets/img/payment/paypal.svg" >
-            <img class="footer-payment" src="./assets/img/payment/maestro.svg" >
-            <img class="footer-payment" src="./assets/img/payment/klarna.svg" >
+            <img class="footer-payment" src="./assets/img/payment/mastercard.svg" alt="Mastercard">
+            <img class="footer-payment" src="./assets/img/payment/visa.svg" alt="Visa">
+            <img class="footer-payment" src="./assets/img/payment/amex.svg" alt="American Express">
+            <img class="footer-payment" src="./assets/img/payment/paypal.svg" alt="PayPal">
+            <img class="footer-payment" src="./assets/img/payment/maestro.svg" alt="Maestro">
+            <img class="footer-payment" src="./assets/img/payment/klarna.svg" alt="Klarna">
 
           </div>
         </div>
       </div>
     </div>
+  </div>
 </footer>
 </body>
 </html>
